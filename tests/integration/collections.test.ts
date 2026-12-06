@@ -6,13 +6,14 @@ import { resolve } from 'path';
 /**
  * Integration tests — Verify that our YAML data files parse correctly
  * and contain the required fields defined in the schema.
+ * Only the profile must have an entry: experience, education, volunteering and projects can be empty.
  */
 
 const DATA_DIR = resolve(__dirname, '../../src/data');
 
 function loadYaml<T>(filename: string): T {
   const content = readFileSync(resolve(DATA_DIR, filename), 'utf-8');
-  return parse(content) as T;
+  return (parse(content) ?? []) as T; // an empty file is no entries
 }
 
 describe('Content Collections — Data Validation', () => {
@@ -35,10 +36,8 @@ describe('Content Collections — Data Validation', () => {
   });
 
   describe('experience.yaml', () => {
-    it('has entries with required fields', () => {
+    it('has the required fields in every entry', () => {
       const data = loadYaml<Record<string, unknown>[]>('experience.yaml');
-      expect(data.length).toBeGreaterThan(0);
-
       for (const entry of data) {
         expect(entry).toHaveProperty('id');
         expect(entry).toHaveProperty('role');
@@ -52,10 +51,8 @@ describe('Content Collections — Data Validation', () => {
   });
 
   describe('education.yaml', () => {
-    it('has entries with required fields', () => {
+    it('has the required fields in every entry', () => {
       const data = loadYaml<Record<string, unknown>[]>('education.yaml');
-      expect(data.length).toBeGreaterThan(0);
-
       for (const entry of data) {
         expect(entry).toHaveProperty('id');
         expect(entry).toHaveProperty('institution');
@@ -67,10 +64,8 @@ describe('Content Collections — Data Validation', () => {
   });
 
   describe('volunteering.yaml', () => {
-    it('has entries with required fields', () => {
+    it('has the required fields in every entry', () => {
       const data = loadYaml<Record<string, unknown>[]>('volunteering.yaml');
-      expect(data.length).toBeGreaterThan(0);
-
       for (const entry of data) {
         expect(entry).toHaveProperty('id');
         expect(entry).toHaveProperty('organization');
@@ -83,10 +78,8 @@ describe('Content Collections — Data Validation', () => {
   });
 
   describe('projects.yaml', () => {
-    it('has entries with required fields', () => {
+    it('has the required fields in every entry', () => {
       const data = loadYaml<Record<string, unknown>[]>('projects.yaml');
-      expect(data.length).toBeGreaterThan(0);
-
       for (const entry of data) {
         expect(entry).toHaveProperty('id');
         expect(entry).toHaveProperty('title');
@@ -94,12 +87,6 @@ describe('Content Collections — Data Validation', () => {
         expect(entry).toHaveProperty('tags');
         expect(Array.isArray(entry.tags)).toBe(true);
       }
-    });
-
-    it('has at least one featured project', () => {
-      const data = loadYaml<Record<string, unknown>[]>('projects.yaml');
-      const featured = data.filter((p) => p.featured === true);
-      expect(featured.length).toBeGreaterThan(0);
     });
   });
 });

@@ -91,16 +91,18 @@ import { THEMES } from '../../utils/constants';
 </style>
 
 <script>
+  import { DEFAULT_THEME } from '../../utils/constants';
+
   /**
    * Theme Switcher Logic
    *
    * Priority:
    *   1. ?theme= query param (overrides everything, also saves to localStorage)
    *   2. localStorage value
-   *   3. Default theme ('classic')
+   *   3. DEFAULT_THEME, from src/utils/constants.ts
    */
   function initThemeSwitcher() {
-    const DEFAULT = 'classic';
+    const DEFAULT = DEFAULT_THEME;
     const STORAGE_KEY = 'portfolio-theme';
 
     // Determine initial theme

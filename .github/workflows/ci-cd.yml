@@ -61,7 +61,8 @@ jobs:
           path: ./dist
 
   e2e:
-    runs-on: ubuntu-latest
+    # Playwright 1.58 can't install its browsers on ubuntu-latest (26.04): pinned until Playwright is upgraded
+    runs-on: ubuntu-24.04
     needs: build
     steps:
       - name: Checkout repository
